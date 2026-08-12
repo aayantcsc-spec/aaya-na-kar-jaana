@@ -101,20 +101,6 @@ To swap them in:
 
 ---
 
-## 📱 Spotify Scan Code
-
-<p align="center">
-  <img src="https://scannables.scdn.co/uri/plain/png/10141c/e7e0d3/640/spotify%3Atrack%3A14ewdZzoNT88nkSJjnMvL7" alt="Spotify scan code for Aaya Na Kar" width="200"/>
-</p>
-
-The code in the "listen" section is Spotify's own official scan code for the track,
-served directly from Spotify (`scannables.scdn.co`) — not a generic QR generator. It's
-tinted to match the page and links straight to the track on tap or scan:
-
-```html
-<img src="https://scannables.scdn.co/uri/plain/png/10141c/e7e0d3/640/spotify%3Atrack%3A14ewdZzoNT88nkSJjnMvL7" alt="…">
-```
-
 To reuse this for a different track, swap the track ID at the end of the URL, and
 swap the two hex values (background, then foreground) to match your palette.
 

@@ -1,5 +1,16 @@
-<html>
-  # 🎵 MBC — Aaya Na Kar
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0A0D12,50:4C5A6B,100:8C5B62&height=200&section=header&text=Aaya%20Na%20Kar&fontSize=48&fontColor=E7E0D3&desc=a%20song,%20not%20a%20message&descAlignY=68&fontAlignY=38&animation=fadeIn" alt="Aaya Na Kar banner"/>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML5-0A0D12?style=for-the-badge&logo=html5&logoColor=E7E0D3" alt="HTML5"/>
+  <img src="https://img.shields.io/badge/CSS3-10141C?style=for-the-badge&logo=css3&logoColor=E7E0D3" alt="CSS3"/>
+  <img src="https://img.shields.io/badge/JavaScript-8C5B62?style=for-the-badge&logo=javascript&logoColor=E7E0D3" alt="JavaScript"/>
+  <img src="https://img.shields.io/badge/Spotify-1DB954?style=for-the-badge&logo=spotify&logoColor=white" alt="Spotify"/>
+  <img src="https://img.shields.io/badge/No%20Framework-C9A369?style=for-the-badge&logoColor=0A0D12" alt="No Framework"/>
+</p>
+
+# 🎵 MBC — Aaya Na Kar
 
 > *Some songs are written to be felt, not answered.*
 
@@ -23,27 +34,33 @@ low light, handwriting, a moon that keeps returning whether you asked it to or n
 **Aaya Na Kar**
 
 🎵 Original Song: [Listen on YouTube](https://youtu.be/gYAzwOa-aug?si=ObwGQWOMKmDAQPNJ)
-🎧 Spotify: [Listen on Spotify](https://open.spotify.com/track/14ewdZzoNT88nkSJjnMvL7)
+🎧 Spotify: [Listen on Spotify](https://open.spotify.com/track/14ewdZzoNT88nkSJjnMvL7?si=dc48383d1e8a4609)
 
 ---
 
 ## ✨ Features
 
-- 🌙 A moon that phases as you scroll — new to full and back — echoing something that keeps returning on its own schedule
-- ✨ Hero title fades and rises in on load, staggered line by line
+- 🌙 A moon glyph that phases as you scroll — new to full and back — echoing something that keeps returning on its own schedule
 - 🖋️ A torn-edge "diary entry" card for the intro
-- 📜 Lyric stanzas that fade in line by line as you scroll to them
+- 📜 Lyric stanzas that reveal as you scroll to them
 - 🎧 Embedded Spotify player + a link to the original on YouTube
-- 📱 A scannable **Spotify scan code** for the track — links straight into the app, with a slow candlelit glow pulse
-- 💫 Subtle drifting dust and grain texture for atmosphere
+- 📱 A scannable **Spotify scan code** for the track — links straight into the app
 - 📱 Fully responsive, down to small phones
-- ♿ Respects `prefers-reduced-motion` — all animation (moon phase, hero entrance, lyric fade, scan code glow) turns off if the visitor's system asks for it
+- ♿ Respects `prefers-reduced-motion`
 
 No frameworks. No backend. No build step.
 
 ---
 
 ## 🛠️ Built With
+
+<p>
+  <img src="https://img.shields.io/badge/-HTML5-0A0D12?style=flat-square&logo=html5&logoColor=E7E0D3" alt="HTML5"/>
+  <img src="https://img.shields.io/badge/-CSS3-10141C?style=flat-square&logo=css3&logoColor=E7E0D3" alt="CSS3"/>
+  <img src="https://img.shields.io/badge/-Vanilla%20JS-4C5A6B?style=flat-square&logo=javascript&logoColor=E7E0D3" alt="Vanilla JS"/>
+  <img src="https://img.shields.io/badge/-Spotify%20Embed-1DB954?style=flat-square&logo=spotify&logoColor=white" alt="Spotify Embed"/>
+  <img src="https://img.shields.io/badge/-Google%20Fonts-8C5B62?style=flat-square&logo=googlefonts&logoColor=white" alt="Google Fonts"/>
+</p>
 
 - **HTML5**
 - **CSS3** (custom properties, `clip-path`, `IntersectionObserver`-driven transitions)
@@ -67,24 +84,6 @@ MBC/
 
 ---
 
-## 🚀 Getting Started
-
-Clone the repository:
-
-```bash
-git clone https://github.com/YOUR-USERNAME/MBC.git
-```
-
-Navigate into the project:
-
-```bash
-cd MBC
-```
-
-Open `index.html` in your browser. That's it — no build tools, no dependencies to install.
-
----
-
 ## ✍️ Adding the Real Lyrics
 
 The lyric lines currently in `index.html`, inside the `<section class="lyrics">` block,
@@ -96,20 +95,24 @@ To swap them in:
 1. Open `index.html` and find `<section class="lyrics" id="lyrics">`.
 2. Each verse lives in its own `<div class="stanza" data-stanza>` block.
 3. Replace the text inside each `<p class="line">...</p>` with your lyric line.
-4. Keep the `stanza` / `data-stanza` wrapper structure as-is — the scroll-reveal
-   animation in `script.js` depends on it. You can add or remove stanzas freely;
-   each one animates independently as it scrolls into view.
+4. Keep the `stanza` / `data-stanza` wrapper structure as-is — `script.js` depends
+   on it to reveal each verse as it scrolls into view. You can add or remove
+   stanzas freely.
 
 ---
 
 ## 📱 Spotify Scan Code
+
+<p align="center">
+  <img src="https://scannables.scdn.co/uri/plain/png/10141c/e7e0d3/640/spotify%3Atrack%3A14ewdZzoNT88nkSJjnMvL7" alt="Spotify scan code for Aaya Na Kar" width="200"/>
+</p>
 
 The code in the "listen" section is Spotify's own official scan code for the track,
 served directly from Spotify (`scannables.scdn.co`) — not a generic QR generator. It's
 tinted to match the page and links straight to the track on tap or scan:
 
 ```html
-<img src="https://scannables.scdn.co/uri/plain/svg/10141c/e7e0d3/640/spotify:track:14ewdZzoNT88nkSJjnMvL7" alt="…">
+<img src="https://scannables.scdn.co/uri/plain/png/10141c/e7e0d3/640/spotify%3Atrack%3A14ewdZzoNT88nkSJjnMvL7" alt="…">
 ```
 
 To reuse this for a different track, swap the track ID at the end of the URL, and
@@ -145,7 +148,7 @@ song or its lyrics, and the placeholder verses in `index.html` are original text
 written for this project — not a transcription of the real song.
 
 🎵 Original song: https://youtu.be/gYAzwOa-aug?si=ObwGQWOMKmDAQPNJ
-🎧 Spotify: https://open.spotify.com/track/14ewdZzoNT88nkSJjnMvL7
+🎧 Spotify: https://open.spotify.com/track/14ewdZzoNT88nkSJjnMvL7?si=dc48383d1e8a4609
 
 If you are the copyright holder and have concerns regarding the use of copyrighted
 material in this project, please contact the repository owner.
@@ -171,7 +174,12 @@ Built with:
 
 ---
 
-⭐ If you like the project, consider giving the repository a star.
+<p align="center">
+  <a href="https://github.com/YOUR-USERNAME/MBC/stargazers">
+    <img src="https://img.shields.io/badge/⭐-Star%20this%20repo-C9A369?style=for-the-badge&labelColor=0A0D12" alt="Star this repo"/>
+  </a>
+</p>
 
-Made with 🖤 and a little bit of nostalgia.
-</html>
+<p align="center">Made with 🖤 and a little bit of nostalgia.</p>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:8C5B62,50:4C5A6B,100:0A0D12&height=120&section=footer" alt="footer wave"/>

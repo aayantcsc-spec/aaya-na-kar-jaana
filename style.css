@@ -1,0 +1,352 @@
+/* ============================================
+   Aaya Na Kar — tokens
+   ============================================ */
+:root{
+  --bg:        #0A0D12;
+  --bg-soft:   #10141C;
+  --ink:       #E7E0D3;
+  --ink-dim:   #9A9488;
+  --accent:    #8C5B62;   /* dried rose / wine */
+  --accent-2:  #4C5A6B;   /* dusk blue */
+  --gold:      #C9A369;   /* candle glow, used sparingly */
+  --line:      rgba(231, 224, 211, 0.12);
+
+  --font-display: 'Cormorant Garamond', serif;
+  --font-dev:     'Noto Serif Devanagari', serif;
+  --font-body:    'Spectral', serif;
+  --font-mono:    'Inter', sans-serif;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+html{ scroll-behavior:smooth; }
+
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-weight:300;
+  line-height:1.7;
+  overflow-x:hidden;
+  position:relative;
+}
+
+a{ color:inherit; text-decoration:none; }
+
+::selection{ background:var(--accent); color:var(--ink); }
+
+:focus-visible{
+  outline:1px solid var(--gold);
+  outline-offset:4px;
+}
+
+/* ============================================
+   Ambient texture — grain + drifting dust
+   ============================================ */
+.grain{
+  position:fixed; inset:0; z-index:1; pointer-events:none;
+  opacity:0.05; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+.dust{ position:fixed; inset:0; z-index:1; pointer-events:none; overflow:hidden; }
+.dust span{
+  position:absolute;
+  bottom:-10px;
+  width:3px; height:3px;
+  border-radius:50%;
+  background:var(--ink-dim);
+  opacity:0;
+  animation:drift 18s linear infinite;
+}
+.dust span:nth-child(1){ left:6%;  animation-delay:0s;   }
+.dust span:nth-child(2){ left:15%; animation-delay:3s;   }
+.dust span:nth-child(3){ left:27%; animation-delay:6.5s; }
+.dust span:nth-child(4){ left:41%; animation-delay:1.5s; }
+.dust span:nth-child(5){ left:53%; animation-delay:9s;   }
+.dust span:nth-child(6){ left:64%; animation-delay:4s;   }
+.dust span:nth-child(7){ left:73%; animation-delay:11s;  }
+.dust span:nth-child(8){ left:82%; animation-delay:7s;   }
+.dust span:nth-child(9){ left:90%; animation-delay:2s;   }
+.dust span:nth-child(10){ left:97%; animation-delay:13s; }
+
+@keyframes drift{
+  0%   { transform:translateY(0) translateX(0); opacity:0; }
+  10%  { opacity:0.35; }
+  50%  { transform:translateY(-55vh) translateX(10px); opacity:0.2; }
+  100% { transform:translateY(-105vh) translateX(-6px); opacity:0; }
+}
+
+/* ============================================
+   The moon — fixed, phases as you scroll
+   ============================================ */
+.moon{
+  position:fixed;
+  top:28px; right:28px;
+  width:52px; height:52px;
+  z-index:5;
+  filter:drop-shadow(0 0 10px rgba(201,163,105,0.25));
+}
+
+/* ============================================
+   Hero
+   ============================================ */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+  padding:0 24px;
+}
+
+.hero::before{
+  content:"";
+  position:absolute; inset:0;
+  background:radial-gradient(circle at 50% 40%, rgba(140,91,98,0.12), transparent 60%);
+  pointer-events:none;
+}
+
+.hero-inner{ position:relative; z-index:2; }
+
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:0.72rem;
+  letter-spacing:0.28em;
+  text-transform:uppercase;
+  color:var(--ink-dim);
+  margin-bottom:28px;
+}
+
+.title{ display:flex; flex-direction:column; gap:6px; margin-bottom:20px; }
+
+.title .dev{
+  font-family:var(--font-dev);
+  font-weight:500;
+  font-size:clamp(2.4rem, 7vw, 4.6rem);
+  color:var(--ink);
+  letter-spacing:0.01em;
+}
+
+.title .translit{
+  font-family:var(--font-display);
+  font-style:italic;
+  font-weight:400;
+  font-size:clamp(1.1rem, 2.4vw, 1.5rem);
+  color:var(--ink-dim);
+  letter-spacing:0.06em;
+}
+
+.tagline{
+  font-family:var(--font-display);
+  font-style:italic;
+  font-size:clamp(1rem, 1.6vw, 1.25rem);
+  color:var(--ink-dim);
+  max-width:34ch;
+  margin:0 auto 56px;
+}
+
+.scroll-cue{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:34px; height:34px;
+  border:1px solid var(--line);
+  border-radius:50%;
+  transition:border-color 0.3s ease, transform 0.3s ease;
+}
+.scroll-cue:hover{ border-color:var(--gold); transform:translateY(3px); }
+
+.chevron{
+  width:7px; height:7px;
+  border-right:1px solid var(--ink-dim);
+  border-bottom:1px solid var(--ink-dim);
+  transform:rotate(45deg) translate(-1px,-1px);
+  animation:bob 2.4s ease-in-out infinite;
+}
+
+@keyframes bob{
+  0%,100%{ transform:rotate(45deg) translate(-1px,-1px); }
+  50%{ transform:rotate(45deg) translate(-1px,4px); }
+}
+
+/* ============================================
+   Shared section rhythm
+   ============================================ */
+main{ position:relative; z-index:2; }
+
+section{
+  max-width:640px;
+  margin:0 auto;
+  padding:120px 24px;
+}
+
+.section-label{
+  font-family:var(--font-mono);
+  font-size:0.7rem;
+  letter-spacing:0.24em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:44px;
+  text-align:center;
+}
+
+/* ============================================
+   Diary entry card — torn-edge, ink-stained
+   ============================================ */
+.diary-card{
+  position:relative;
+  background:var(--bg-soft);
+  border:1px solid var(--line);
+  padding:52px 44px 40px;
+  transform:rotate(-0.6deg);
+  clip-path:polygon(
+    0% 2%, 4% 0%, 12% 1.5%, 22% 0%, 34% 1%, 47% 0%, 58% 1.5%, 71% 0%, 84% 1%, 96% 0%, 100% 1.5%,
+    100% 100%, 0% 100%
+  );
+}
+
+.diary-card::before{
+  content:"";
+  position:absolute; top:0; left:0; right:0; bottom:0;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(140,91,98,0.10), transparent 40%),
+    radial-gradient(circle at 10% 90%, rgba(76,90,107,0.10), transparent 45%);
+  pointer-events:none;
+}
+
+.fold-mark{
+  color:var(--gold);
+  font-size:0.9rem;
+  margin-bottom:18px;
+  opacity:0.7;
+}
+
+.diary-card p{
+  font-size:1.05rem;
+  font-weight:300;
+  font-style:italic;
+  color:var(--ink);
+  margin-bottom:20px;
+  position:relative;
+}
+
+.diary-card .signed{
+  font-family:var(--font-mono);
+  font-style:normal;
+  font-size:0.75rem;
+  letter-spacing:0.05em;
+  color:var(--ink-dim);
+  margin-top:8px;
+  margin-bottom:0;
+}
+
+/* ============================================
+   Lyrics — reveal on scroll
+   ============================================ */
+.lyrics{ text-align:center; }
+
+.stanza{
+  margin-bottom:64px;
+}
+.stanza:last-child{ margin-bottom:0; }
+
+.line{
+  font-family:var(--font-display);
+  font-size:clamp(1.15rem, 2.6vw, 1.55rem);
+  font-weight:400;
+  color:var(--ink-dim);
+  opacity:0;
+  transform:translateY(14px);
+  transition:opacity 0.9s ease, transform 0.9s ease, color 0.9s ease;
+  margin-bottom:4px;
+}
+
+.stanza.is-visible .line{
+  opacity:1;
+  transform:translateY(0);
+  color:var(--ink);
+}
+.stanza.is-visible .line:nth-child(1){ transition-delay:0s;   }
+.stanza.is-visible .line:nth-child(2){ transition-delay:0.18s;}
+.stanza.is-visible .line:nth-child(3){ transition-delay:0.36s;}
+
+/* ============================================
+   Listen — Spotify frame
+   ============================================ */
+.listen{ text-align:center; }
+
+.player-frame{
+  border:1px solid var(--line);
+  background:var(--bg-soft);
+  padding:14px;
+  margin-bottom:24px;
+  box-shadow:0 0 0 1px var(--line), 0 30px 60px -30px rgba(0,0,0,0.6);
+}
+
+.yt-link{
+  display:inline-block;
+  font-family:var(--font-mono);
+  font-size:0.78rem;
+  letter-spacing:0.05em;
+  color:var(--ink-dim);
+  border-bottom:1px solid var(--line);
+  padding-bottom:2px;
+  transition:color 0.3s ease, border-color 0.3s ease;
+}
+.yt-link:hover{ color:var(--gold); border-color:var(--gold); }
+
+/* ============================================
+   Footer
+   ============================================ */
+.closing{
+  text-align:center;
+  padding:100px 24px 60px;
+  position:relative;
+  z-index:2;
+}
+
+.closing-line{
+  font-family:var(--font-display);
+  font-style:italic;
+  font-size:clamp(1.3rem, 3vw, 1.8rem);
+  color:var(--ink);
+  line-height:1.5;
+  margin-bottom:28px;
+}
+
+.credit{
+  font-family:var(--font-mono);
+  font-size:0.8rem;
+  letter-spacing:0.08em;
+  color:var(--accent);
+  margin-bottom:36px;
+}
+
+.rights{
+  font-family:var(--font-mono);
+  font-size:0.68rem;
+  letter-spacing:0.02em;
+  line-height:1.8;
+  color:var(--ink-dim);
+  max-width:46ch;
+  margin:0 auto;
+  opacity:0.7;
+}
+
+/* ============================================
+   Motion & small-screen accommodations
+   ============================================ */
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  .dust span{ animation:none; opacity:0; }
+  .chevron{ animation:none; }
+  .line{ transition:opacity 0.3s ease; }
+}
+
+@media (max-width:560px){
+  section{ padding:88px 20px; }
+  .diary-card{ padding:40px 26px 32px; }
+  .moon{ width:38px; height:38px; top:18px; right:18px; }
+}

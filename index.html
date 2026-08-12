@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aaya Na Kar — a song, not a message</title>
+<meta name="description" content="A minimalist, atmospheric web experience built around the song Aaya Na Kar.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Serif+Devanagari:wght@400;500&family=Spectral:ital,wght@0,300;0,400;1,300&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<div class="dust" aria-hidden="true">
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<svg class="moon" viewBox="0 0 120 120" aria-hidden="true">
+  <defs>
+    <mask id="phase-mask">
+      <rect width="120" height="120" fill="white"/>
+      <circle id="phase-shadow" cx="150" cy="60" r="46" fill="black"/>
+    </mask>
+  </defs>
+  <circle cx="60" cy="60" r="46" fill="var(--gold)" opacity="0.9" mask="url(#phase-mask)"/>
+  <circle cx="60" cy="60" r="46" fill="none" stroke="var(--gold)" stroke-opacity="0.25" stroke-width="1"/>
+</svg>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <p class="eyebrow">a song, not a message</p>
+    <h1 class="title">
+      <span class="dev">आया न कर</span>
+      <span class="translit">Aaya&nbsp;Na&nbsp;Kar</span>
+    </h1>
+    <p class="tagline">Some songs are written to be felt, not answered.</p>
+    <a href="#entry" class="scroll-cue" aria-label="Scroll to continue">
+      <span class="chevron"></span>
+    </a>
+  </div>
+</header>
+
+<main>
+
+  <section class="entry" id="entry">
+    <article class="diary-card">
+      <p class="fold-mark" aria-hidden="true">✦</p>
+      <p>
+        This isn't a lyrics page. It's a small room built around one feeling —
+        the feeling of someone you already let go of, arriving anyway, uninvited,
+        in a dream you didn't ask for.
+      </p>
+      <p>
+        You told them not to come back. They came back the way the moon does —
+        without asking, without apology, on a schedule that isn't yours to set.
+      </p>
+      <p class="signed">— written with shaking hands, by a soul learning to let go</p>
+    </article>
+  </section>
+
+  <section class="lyrics" id="lyrics">
+    <p class="section-label">the words</p>
+
+    <!--
+      Placeholder verses — these are NOT the real lyrics of "Aaya Na Kar."
+      Replace the text inside each <p class="line"> below with the actual
+      lyric lines you want displayed. Keep one <div class="stanza"> per verse
+      so the scroll reveal continues to work line by line.
+    -->
+    <div class="stanza" data-stanza>
+      <p class="line">You said, don't come back —</p>
+      <p class="line">so why do you arrive</p>
+      <p class="line">every time I close my eyes?</p>
+    </div>
+
+    <div class="stanza" data-stanza>
+      <p class="line">I built a door to keep you out,</p>
+      <p class="line">and left it just slightly open</p>
+      <p class="line">anyway.</p>
+    </div>
+
+    <div class="stanza" data-stanza>
+      <p class="line">Some nights I forget your name</p>
+      <p class="line">on purpose —</p>
+      <p class="line">it still finds its way back to my mouth.</p>
+    </div>
+
+    <div class="stanza" data-stanza>
+      <p class="line">Aaya na kar,</p>
+      <p class="line">I keep saying.</p>
+      <p class="line">Aa jaana, my heart keeps hoping.</p>
+    </div>
+  </section>
+
+  <section class="listen" id="listen">
+    <p class="section-label">listen</p>
+    <div class="player-frame">
+      <iframe
+        style="border-radius:12px"
+        src="https://open.spotify.com/embed/track/14ewdZzoNT88nkSJjnMvL7"
+        width="100%"
+        height="352"
+        frameborder="0"
+        allowfullscreen=""
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+      </iframe>
+    </div>
+    <a class="yt-link" href="https://youtu.be/gYAzwOa-aug?si=ObwGQWOMKmDAQPNJ" target="_blank" rel="noopener noreferrer">
+      watch the original on YouTube ↗
+    </a>
+  </section>
+
+</main>
+
+<footer class="closing">
+  <p class="closing-line">Not a message.<br>Not a request.<br>Just a song.</p>
+  <p class="credit">— Aayan&nbsp;Shaikh</p>
+  <p class="rights">
+    "Aaya Na Kar" and its lyrics, composition and performance belong to their
+    respective copyright holders. This is a fan-made, non-commercial tribute
+    created for educational and creative purposes.
+  </p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
